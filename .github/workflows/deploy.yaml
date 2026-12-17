@@ -1,9 +1,12 @@
 name: deploy-package
 
+# npmjs publishing is disabled: releases go to the lab Verdaccio
+# (.gitea/workflows/publish-lab.yaml). Re-enable by restoring the tag trigger:
+#   push:
+#     tags:
+#       - "v*"
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 # Explicit permissions following principle of least privilege
 permissions:
