@@ -1,7 +1,7 @@
 ---
 name: ui-project
 description: |
-  Describes the @me1a/ui library project structure, conventions, and skill routing.
+  Describes the @me1a/tool-ui library project structure, conventions, and skill routing.
   Use this skill when working on the UI component library — adding, modifying, or debugging
   components, following atomic design, or applying project conventions. This skill tells you
   which other skill to load for your specific task. When working with this project, ALWAYS
@@ -13,9 +13,9 @@ description: |
   ignore files when fixing lint/format unless the user explicitly requests tooling changes.
 ---
 
-# @me1a/ui Project — Skill Router & Conventions
+# @me1a/tool-ui Project — Skill Router & Conventions
 
-This skill describes the `@me1a/ui` library project — a Next.js UI component library built with shadcn/ui, Tailwind CSS, and React Hook Form.
+This skill describes the `@me1a/tool-ui` library project — a Next.js UI component library built with shadcn/ui, Tailwind CSS, and React Hook Form.
 
 ## Your First Priority: Route to the Right Skill
 
@@ -53,7 +53,7 @@ This skill describes the `@me1a/ui` library project — a Next.js UI component l
 ## Project Overview
 
 ```
-@me1a/ui — published as npm package
+@me1a/tool-ui — published as npm package
 ├── src/
 │   ├── components/
 │   │   ├── atoms/       → Atomic design: basic components (Button, Input, Dialog, Table, etc.)
@@ -88,7 +88,7 @@ This project follows **atomic design** principles:
 
 - **`atoms/`** — Basic, reusable components that can't be broken down further. Examples: `Button`, `Input`, `Dialog`, `Table`, `Checkbox`, `Switch`, `Select`, `Label`, `Breadcrumb`, `Pagination`, `Separator`, `Skeleton`, `Tooltip`, `Toast`, `Command`, `Collapsible`, `Popover`, `Resizable`, `ScrollArea`, `Textarea`, `Container`, `Stack`, `Typography`, `PageLoader`, `DndInput`, `Sheet`.
 - **`organisms/`** — Complex composites of atoms and molecules. Examples: `Sidebar`, `Drawer`, `DropdownMenu`.
-- **`rhf/`** — React Hook Form field wrappers named after the underlying atom (`FormInput`, `FormCheckbox`, …). Package subpaths: `@me1a/ui/rhf/input`, `@me1a/ui/rhf/select`, etc. Shell: `Form`, `FormField`, … in `@me1a/ui/rhf/form`.
+- **`rhf/`** — React Hook Form field wrappers named after the underlying atom (`FormInput`, `FormCheckbox`, …). Package subpaths: `@me1a/tool-ui/rhf/input`, `@me1a/tool-ui/rhf/select`, etc. Shell: `Form`, `FormField`, … in `@me1a/tool-ui/rhf/form`.
 
 #### Rules for Atomic Design
 

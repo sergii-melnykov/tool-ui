@@ -12,7 +12,7 @@ const meta: Meta<typeof DndInput> = {
         component: `
 **DndInput** is a flexible and accessible drag-and-drop file input component built on top of react-dropzone.\n
 - Fully keyboard and screen reader accessible\n- Customizable through props and children\n- Visual feedback for drag and focus states\n- Built-in default UI with option for custom content\n
-[Component Docs](https://sergii-melnykov.github.io/ui/?path=/docs/atoms-dnd-input--docs)
+[Component Docs](https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-dnd-input--docs)
         `
       }
     },

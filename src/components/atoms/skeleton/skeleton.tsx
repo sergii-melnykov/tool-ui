@@ -5,7 +5,7 @@ import { cn } from "@/utils/index"
  * Skeleton component for creating a loading state.
  * Built on top of shadcn/ui's Skeleton component.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-skeleton--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-skeleton--docs
  *
  * @example
  * ```tsx

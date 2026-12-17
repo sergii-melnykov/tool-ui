@@ -1,6 +1,6 @@
 # Phase 2 — Build (subagent prompt)
 
-You are phase 2 of the @me1a/ui component pipeline.
+You are phase 2 of the @me1a/tool-ui component pipeline.
 
 1. Read and follow **`ui-create-component`**.
 2. Read `{path-to-component-name.pipeline.md}` — implement only from the **Research** checklist (no new registry/Figma discovery).

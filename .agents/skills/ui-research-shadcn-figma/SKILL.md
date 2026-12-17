@@ -1,13 +1,13 @@
 ---
 name: ui-research-shadcn-figma
 description: |
-  Research a @me1a/ui component against shadcn registries and Figma (URL or design-system search).
+  Research a @me1a/tool-ui component against shadcn registries and Figma (URL or design-system search).
   Writes the Research section of component-name.pipeline.md. Use when the user picks Research component
   or as pipeline phase 1. Does not implement *.tsx — research and handoff only.
 disable-model-invocation: true
 ---
 
-# Research component (shadcn + Figma) — @me1a/ui
+# Research component (shadcn + Figma) — @me1a/tool-ui
 
 ## Load first
 

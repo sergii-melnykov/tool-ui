@@ -2,7 +2,7 @@
  * Breadcrumb component that displays the current page's location within a navigational hierarchy.
  * Built on top of Radix UI's Slot primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-breadcrumb--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-breadcrumb--docs
  *
  * @example
  * ```tsx

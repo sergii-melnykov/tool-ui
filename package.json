@@ -1,6 +1,6 @@
 {
-  "name": "@me1a/ui",
-  "version": "5.0.12",
+  "name": "@me1a/tool-ui",
+  "version": "1.0.0",
   "private": false,
   "main": "./dist/index.mjs",
   "module": "./dist/index.mjs",
@@ -507,16 +507,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sergii-melnykov/ui.git"
+    "url": "git+https://github.com/sergii-melnykov/tool-ui.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/sergii-melnykov/ui/issues"
+    "url": "https://github.com/sergii-melnykov/tool-ui/issues"
   },
-  "homepage": "https://github.com/sergii-melnykov/ui#readme",
+  "homepage": "https://github.com/sergii-melnykov/tool-ui#readme",
   "description": "A modern UI library for Next.js applications",
-  "storybook": "https://sergii-melnykov.github.io/ui",
+  "storybook": "https://sergii-melnykov.github.io/tool-ui",
   "allowScripts": {
     "esbuild@0.28.2": true,
     "unrs-resolver@1.12.2": true

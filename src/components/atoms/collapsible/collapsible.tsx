@@ -7,7 +7,7 @@ import { forwardRef } from "react"
  * Collapsible component that allows content to be expanded and collapsed.
  * Built on top of Radix UI's Collapsible primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-collapsible--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-collapsible--docs
  *
  * @example
  * ```tsx

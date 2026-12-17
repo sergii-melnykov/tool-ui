@@ -10,7 +10,7 @@ import type { PaginationNavButtonProps } from "./pagination.types"
  * Pagination component that provides navigation controls for paginated content.
  * Built on top of shadcn/ui's button component.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-pagination--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-pagination--docs
  *
  * @example
  * ```tsx

@@ -10,7 +10,7 @@ import { cn } from "@/utils/index"
  * DropdownMenu component for creating accessible dropdown menus.
  * Built on top of Radix UI's DropdownMenu primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-dropdown-menu--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-dropdown-menu--docs
  */
 function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />

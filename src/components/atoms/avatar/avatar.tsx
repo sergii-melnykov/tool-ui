@@ -16,7 +16,7 @@ import { avatarBadgeVariants, avatarGroupCountVariants, avatarVariants } from ".
  * Avatar component that displays a user's profile picture or fallback.
  * Built on top of Radix UI's Avatar primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-avatar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-avatar--docs
  *
  * @example
  * ```tsx

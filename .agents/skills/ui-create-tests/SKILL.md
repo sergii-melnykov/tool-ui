@@ -1,13 +1,13 @@
 ---
 name: ui-create-tests
 description: |
-  Create or update Vitest + React Testing Library tests for @me1a/ui (*.test.tsx).
+  Create or update Vitest + React Testing Library tests for @me1a/tool-ui (*.test.tsx).
   Use when the user picks Create tests or pipeline phase 3. Does not run vitest unless
   the user explicitly asks (tests paused during redesign).
 disable-model-invocation: true
 ---
 
-# Create tests — @me1a/ui
+# Create tests — @me1a/tool-ui
 
 ## Load first
 

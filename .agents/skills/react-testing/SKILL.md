@@ -1,12 +1,12 @@
 ---
 name: react-testing
 description: |
-  Vitest and React Testing Library tests for @me1a/ui. Use for *.test.tsx, unit tests,
+  Vitest and React Testing Library tests for @me1a/tool-ui. Use for *.test.tsx, unit tests,
   mocking, user interactions, accessibility queries, or fixing failing tests.
   Trigger even if the user says "add tests" or "test this component" without naming Vitest.
 ---
 
-# React Testing — @me1a/ui
+# React Testing — @me1a/tool-ui
 
 Vitest with `@testing-library/react`, `@testing-library/user-event`, and `@testing-library/jest-dom` (see [`src/test/setup.ts`](../../../src/test/setup.ts)).
 

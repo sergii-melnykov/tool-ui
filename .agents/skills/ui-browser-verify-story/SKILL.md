@@ -1,13 +1,13 @@
 ---
 name: ui-browser-verify-story
 description: |
-  Open @me1a/ui Storybook stories in Cursor's built-in browser (cursor-ide-browser MCP),
+  Open @me1a/tool-ui Storybook stories in Cursor's built-in browser (cursor-ide-browser MCP),
   snapshot/screenshot, and basic interaction checks. Run automatically after component
   implementation when *.stories.tsx exists — pipeline phase 5 and Verify component.
 disable-model-invocation: true
 ---
 
-# Browser verify (Storybook) — @me1a/ui
+# Browser verify (Storybook) — @me1a/tool-ui
 
 Visual and interaction smoke test for one component via **Storybook** and the **built-in browser** (`cursor-ide-browser` MCP). Required after implementation when stories exist (pipeline phase 5, **Verify component**, or standalone create-component + story flow).
 

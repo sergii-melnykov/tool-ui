@@ -8,7 +8,7 @@ import type { BadgeProps } from "./badge.types"
 /**
  * Badge component for displaying status, counts, or labels.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-badge--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-badge--docs
  *
  * @example
  * ```tsx

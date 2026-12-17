@@ -333,18 +333,18 @@
     "--animate-shimmer"
   ],
   "consumerPattern": {
-    "npmStyles": "@me1a/ui/styles/globals.css",
-    "npmContract": "@me1a/ui/tokens/theme-contract.json",
+    "npmStyles": "@me1a/tool-ui/styles/globals.css",
+    "npmContract": "@me1a/tool-ui/tokens/theme-contract.json",
     "darkMode": "class .dark on html or ancestor (next-themes)",
     "overrideSurface": "In app globals.css, set semantic variables inside @layer base :root and .dark only",
     "keepInApp": [
       "@import tailwindcss",
-      "@source for app components and @me1a/ui/dist for class scanning",
+      "@source for app components and @me1a/tool-ui/dist for class scanning",
       "Optional: duplicate @theme inline only if you fork the full Tailwind bridge"
     ],
     "avoid": [
       "Raw palette utilities (bg-blue-500) in product UI",
-      "Editing @me1a/ui component source for brand colors",
+      "Editing @me1a/tool-ui component source for brand colors",
       "Renaming semantic tokens without updating @theme inline"
     ],
     "preferredUtilities": [

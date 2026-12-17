@@ -11,7 +11,7 @@ import { buttonVariants } from "./button.variants"
  * A versatile button component that supports multiple variants, sizes, and can be rendered as a child component.
  * Built on top of Radix UI's Slot primitive for maximum flexibility.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-button--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-button--docs
  *
  * @example
  * ```tsx

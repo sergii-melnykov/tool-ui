@@ -4,7 +4,7 @@
  * Checkbox component built on top of Radix UI's Checkbox primitive.
  * Provides a customizable checkbox input with proper accessibility and keyboard navigation.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-checkbox--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-checkbox--docs
  *
  * @example
  * ```tsx

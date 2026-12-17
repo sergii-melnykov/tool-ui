@@ -18,7 +18,7 @@ import type { FormDndInputProps } from "./dnd-input.types"
  * FormDndInput is a React Hook Form wrapper around the DndInput component.
  * It provides form integration with validation and error handling.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-dnd-input--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-dnd-input--docs
  *
  * @example
  * ```tsx

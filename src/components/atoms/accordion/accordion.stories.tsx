@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
  * A collapsible content component that displays a list of expandable/collapsible sections.
  * Built on top of Radix UI's Accordion primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-accordion--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-accordion--docs
  */
 const meta = {
   title: "Atoms/Accordion",

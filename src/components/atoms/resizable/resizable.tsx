@@ -9,7 +9,7 @@ import { ComponentProps } from "react"
  * Resizable component that provides resizable panel functionality.
  * Built on top of react-resizable-panels.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-resizable--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-resizable--docs
  *
  * @example
  * ```tsx

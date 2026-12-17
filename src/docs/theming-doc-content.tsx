@@ -51,7 +51,7 @@ export function ThemingDocContent() {
             <code>@theme inline</code> Tailwind bridge ({tailwindThemeBridge.length} entries) —
             maps semantic vars to utilities like <code>bg-primary</code>
           </li>
-          <li>Keyframes, <code>@utility</code> helpers, and component recipes in @me1a/ui</li>
+          <li>Keyframes, <code>@utility</code> helpers, and component recipes in @me1a/tool-ui</li>
         </ul>
       </section>
 
@@ -79,7 +79,7 @@ export function ThemingDocContent() {
           </li>
         </ul>
         <p className="text-muted-foreground text-sm">
-          Regenerate library defaults from Figma: <code>npm run sync:tokens</code> in @me1a/ui
+          Regenerate library defaults from Figma: <code>npm run sync:tokens</code> in @me1a/tool-ui
           (updates <code>tokens/figma-mode.json</code>, CSS, and this contract).
         </p>
       </section>

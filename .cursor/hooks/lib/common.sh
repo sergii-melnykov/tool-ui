@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helpers for @me1a/ui Cursor agent shell hooks.
+# Shared helpers for @me1a/tool-ui Cursor agent shell hooks.
 
 set -euo pipefail
 

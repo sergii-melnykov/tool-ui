@@ -8,7 +8,7 @@ import { ScrollAreaProps, ScrollBarProps } from "./scroll-area.types"
  * ScrollArea component that provides a custom scrollable area with a styled scrollbar.
  * Built on top of Radix UI's ScrollArea primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-scroll-area--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-scroll-area--docs
  *
  * @example
  * ```tsx

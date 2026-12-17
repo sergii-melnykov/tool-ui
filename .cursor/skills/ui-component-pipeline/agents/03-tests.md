@@ -1,6 +1,6 @@
 # Phase 3 — Tests (subagent prompt)
 
-You are phase 3 of the @me1a/ui component pipeline.
+You are phase 3 of the @me1a/tool-ui component pipeline.
 
 1. Read and follow **`ui-create-tests`**.
 2. Read `{path-to-component-name.pipeline.md}` — use **Implementation** for scope.

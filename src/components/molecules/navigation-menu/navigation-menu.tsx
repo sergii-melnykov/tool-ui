@@ -16,7 +16,7 @@ import type {
  * NavigationMenu component for creating accessible navigation menus with dropdowns.
  * Built on top of Radix UI's NavigationMenu primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/molecules-navigation-menu--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/molecules-navigation-menu--docs
  *
  * @example
  * ```

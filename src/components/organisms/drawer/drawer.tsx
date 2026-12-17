@@ -4,7 +4,7 @@
  * Drawer is a slide-out panel built on Vaul. Supports top, right, bottom, and left
  * entry via the `direction` prop on `Drawer`.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-drawer--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-drawer--docs
  *
  * @example
  * ```tsx

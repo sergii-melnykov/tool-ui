@@ -19,7 +19,7 @@ import { cardVariants } from "./card.variants"
 export { cardVariants }
 
 /**
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/molecules-card--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/molecules-card--docs
  */
 function Card({ className, size, ...props }: CardProps) {
   return (

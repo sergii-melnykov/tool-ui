@@ -5,7 +5,7 @@ import { DropzoneOptions } from "react-dropzone"
  * Props interface for the DndInput component.
  * Extends react-dropzone's DropzoneOptions to provide file drag-and-drop functionality.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-dnd-input--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-dnd-input--docs
  *
  * @example
  * ```tsx

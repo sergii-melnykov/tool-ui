@@ -15,7 +15,7 @@ const meta: Meta<typeof FormDndInput> = {
         component: `
 **FormDndInput** is a React Hook Form wrapper around the DndInput component.\n
 - Integrates with React Hook Form for form handling and validation\n- Supports file type restrictions and size limits\n- Provides error handling and accessibility features\n- Customizable through props and children\n
-[Component Docs](https://sergii-melnykov.github.io/ui/?path=/docs/atoms-dnd-input--docs)
+[Component Docs](https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-dnd-input--docs)
         `
       }
     },

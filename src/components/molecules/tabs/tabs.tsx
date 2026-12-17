@@ -4,7 +4,7 @@
  * Tabs component provides a way to organize content into separate views where only one view is visible at a time.
  * It follows the WAI-ARIA Tabs Pattern for accessibility.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/molecules-tabs--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/molecules-tabs--docs
  *
  * @example
  * ```tsx

@@ -9,7 +9,7 @@ import { textareaVariants } from "./textarea.variants"
  * Textarea component for creating accessible text areas.
  * Built on top of shadcn/ui's Textarea component.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-textarea--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-textarea--docs
  *
  * @example
  * ```tsx

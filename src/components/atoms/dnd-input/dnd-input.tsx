@@ -25,7 +25,7 @@ const defaultContent = (
  * DndInput is a drag-and-drop file upload component built on top of react-dropzone.
  * It provides a customizable dropzone area for file uploads with visual feedback for drag states.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-dnd-input--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-dnd-input--docs
  *
  * @example
  * ```tsx

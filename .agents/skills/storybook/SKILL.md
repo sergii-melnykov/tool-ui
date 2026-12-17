@@ -1,12 +1,12 @@
 ---
 name: storybook
 description: |
-  Storybook CSF 3 stories for @me1a/ui. Use whenever adding or editing *.stories.tsx,
+  Storybook CSF 3 stories for @me1a/tool-ui. Use whenever adding or editing *.stories.tsx,
   Storybook argTypes/decorators, .storybook/ config, autodocs, or running storybook locally.
   Also use when the user asks for a story, docs page, or visual examples for a component.
 ---
 
-# Storybook — @me1a/ui
+# Storybook — @me1a/tool-ui
 
 Storybook 10 with `@storybook/react-vite`. Stories are colocated with components as `component-name.stories.tsx`.
 

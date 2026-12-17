@@ -1,6 +1,6 @@
 # Phase 4 — Story (subagent prompt)
 
-You are phase 4 of the @me1a/ui component pipeline.
+You are phase 4 of the @me1a/tool-ui component pipeline.
 
 1. Read and follow **`ui-create-story`**.
 2. Read `{path-to-component-name.pipeline.md}` for Figma/catalog context from **Research**.

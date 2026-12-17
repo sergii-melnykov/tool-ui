@@ -8,7 +8,7 @@ import { sidebarMenuButtonVariants } from "./sidebar"
  * This context provides the necessary state and methods to control the sidebar's
  * expansion, collapse, and mobile responsiveness.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  */
 export type SidebarContextProps = {
   /** Current state of the sidebar - either expanded or collapsed */
@@ -31,7 +31,7 @@ export type SidebarContextProps = {
  * Props for the main Sidebar component.
  * Extends the base div props and adds sidebar-specific configuration options.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -57,7 +57,7 @@ export type SidebarProps = React.ComponentProps<"div"> & {
  * Props for the SidebarProvider component that manages sidebar state.
  * Provides controlled and uncontrolled state management options.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -79,7 +79,7 @@ export type SidebarProviderProps = React.ComponentProps<"div"> & {
  * Props for the SidebarMenuButton component.
  * Extends button props with additional styling and behavior options.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -104,7 +104,7 @@ export type SidebarMenuButtonProps = React.ComponentProps<"button"> & {
  * Props for the SidebarMenuAction component.
  * Used for action buttons within the sidebar menu.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -124,7 +124,7 @@ export type SidebarMenuActionProps = React.ComponentProps<"button"> & {
  * Props for the SidebarMenuSubButton component.
  * Used for secondary navigation items within the sidebar.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -150,7 +150,7 @@ export type SidebarMenuSubButtonProps = React.ComponentProps<"a"> & {
  * Props for the SidebarMenuSkeleton component.
  * Used to show loading states in the sidebar menu.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -166,7 +166,7 @@ export type SidebarMenuSkeletonProps = React.ComponentProps<"div"> & {
  * Props for the SidebarGroupLabel component.
  * Used to display section labels within the sidebar.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx
@@ -182,7 +182,7 @@ export type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
  * Props for the SidebarGroupAction component.
  * Used for action buttons within sidebar groups.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/organisms-sidebar--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/organisms-sidebar--docs
  *
  * @example
  * ```tsx

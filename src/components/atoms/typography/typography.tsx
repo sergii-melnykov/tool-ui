@@ -8,7 +8,7 @@ import { typographyDefaultElement, typographyVariants } from "./typography.varia
  * Typography styles aligned with [shadcn/ui typography examples](https://ui.shadcn.com/docs/components/typography).
  * Each variant maps to a semantic HTML element by default; use `as` to override.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-typography--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-typography--docs
  *
  * @example
  * ```tsx

@@ -1,13 +1,13 @@
 ---
 name: ui-create-story
 description: |
-  Create or update Storybook CSF 3 stories for @me1a/ui components (*.stories.tsx).
+  Create or update Storybook CSF 3 stories for @me1a/tool-ui components (*.stories.tsx).
   Use when the user picks Create story or pipeline phase 4. Supports design-spec pages
   and components-catalog curation (ALL_COMPONENTS / previews / rare story overrides).
 disable-model-invocation: true
 ---
 
-# Create story — @me1a/ui
+# Create story — @me1a/tool-ui
 
 ## Load first
 

@@ -9,7 +9,7 @@ import { cn } from "@/utils/index"
  * Popover component that displays content in a floating panel.
  * Built on top of Radix UI's Popover primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-popover--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-popover--docs
  *
  * @example
  * ```tsx

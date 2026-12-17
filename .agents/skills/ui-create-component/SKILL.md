@@ -1,13 +1,13 @@
 ---
 name: ui-create-component
 description: |
-  Create or add a UI component in @me1a/ui — shadcn add, atomic folder scaffold,
+  Create or add a UI component in @me1a/tool-ui — shadcn add, atomic folder scaffold,
   types and index exports. Use when the user picks Create component or pipeline phase 2.
   With pipeline handoff, implement from Research only; standalone runs may still search shadcn.
 disable-model-invocation: true
 ---
 
-# Create component — @me1a/ui
+# Create component — @me1a/tool-ui
 
 ## Load first
 

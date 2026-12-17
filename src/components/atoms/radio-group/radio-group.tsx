@@ -17,7 +17,7 @@ import { radioGroupItemVariants } from "./radio-group.variants"
  * RadioGroup component that allows users to select a single option from a list.
  * Built on top of Radix UI's RadioGroup primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-radio-group--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-radio-group--docs
  *
  * @example
  * ```tsx

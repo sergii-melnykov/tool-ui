@@ -20,7 +20,7 @@ import { type FormSelectProps } from "./select.types"
  * A select component that integrates with React Hook Form.
  * Provides form validation, error handling, and accessibility features.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/form-select--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/form-select--docs
  *
  * @example
  * ```tsx

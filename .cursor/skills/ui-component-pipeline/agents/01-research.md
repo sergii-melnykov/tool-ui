@@ -1,6 +1,6 @@
 # Phase 1 — Research (subagent prompt)
 
-You are phase 1 of the @me1a/ui component pipeline.
+You are phase 1 of the @me1a/tool-ui component pipeline.
 
 1. Read and follow the **`ui-research-shadcn-figma`** skill completely.
 2. Repo root: (provided in parent message)

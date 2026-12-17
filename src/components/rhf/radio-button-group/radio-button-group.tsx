@@ -21,7 +21,7 @@ import { type FormRadioButtonGroupProps } from "./radio-button-group.types"
  * A radio button group component that integrates with React Hook Form.
  * Uses buttons instead of traditional radio inputs for a more modern look.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/form-radio-button-group--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/form-radio-button-group--docs
  *
  * @example
  * ```tsx

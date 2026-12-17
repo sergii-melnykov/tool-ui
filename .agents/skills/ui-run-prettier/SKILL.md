@@ -1,13 +1,13 @@
 ---
 name: ui-run-prettier
 description: |
-  Run Prettier for @me1a/ui — format:fix then format check. Use when the user picks Run prettier
+  Run Prettier for @me1a/tool-ui — format:fix then format check. Use when the user picks Run prettier
   or asks to format/fix formatting in the repo. Never rewrite .prettierrc, .prettierignore, or
   change ignore-path/npm scripts unless the user explicitly asks to change Prettier setup.
 disable-model-invocation: true
 ---
 
-# Run prettier — @me1a/ui
+# Run prettier — @me1a/tool-ui
 
 ## Commands
 

@@ -1,13 +1,13 @@
 ---
 name: ui-verify-component
 description: |
-  Verify @me1a/ui changes for one component — run npm run verify once, browser-check Storybook
+  Verify @me1a/tool-ui changes for one component — run npm run verify once, browser-check Storybook
   (ui-browser-verify-story), fix source failures, record results in pipeline.md. Use when the user
   picks Verify component or as pipeline phase 5. Does not run vitest unless the user explicitly asked.
 disable-model-invocation: true
 ---
 
-# Verify component — @me1a/ui
+# Verify component — @me1a/tool-ui
 
 Implements the **Finish protocol** in **`ui-project`** (verify section).
 

@@ -21,7 +21,7 @@ import { type FormMultiSelectProps } from "./multi-select.types"
  * A multi-select component that integrates with React Hook Form.
  * Provides form validation, error handling, and accessibility features.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/form-multi-select--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/form-multi-select--docs
  *
  * @example
  * ```tsx

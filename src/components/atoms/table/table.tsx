@@ -15,7 +15,7 @@ import {
  * Table component that provides a structured way to display data in rows and columns.
  * Built on top of native HTML table elements with enhanced styling and accessibility.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-table--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-table--docs
  *
  * @example
  * ```tsx

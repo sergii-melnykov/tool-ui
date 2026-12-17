@@ -1,13 +1,13 @@
 ---
 name: ui-component-pipeline
 description: |
-  Run the full @me1a/ui per-component pipeline in order — research (shadcn + Figma), build,
+  Run the full @me1a/tool-ui per-component pipeline in order — research (shadcn + Figma), build,
   tests, story (+ design-spec), verify (+ Storybook browser check). Use when the user picks Component pipeline (full),
   asks to redesign a component end-to-end, or says "run the component pipeline for X".
 disable-model-invocation: true
 ---
 
-# Component pipeline (full) — @me1a/ui
+# Component pipeline (full) — @me1a/tool-ui
 
 Orchestrates **one component per run** through five phases. Each phase updates the handoff file; phase 5 runs **`npm run verify` once** and **`ui-browser-verify-story`** when stories exist (see Finish protocol).
 

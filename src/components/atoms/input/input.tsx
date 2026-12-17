@@ -9,7 +9,7 @@ import { inputVariants } from "./input.variants"
  * Input component for creating accessible input fields.
  * Built on top of shadcn/ui's Input component.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-input--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-input--docs
  *
  */
 const Input = React.forwardRef<HTMLInputElement, InputProps>(

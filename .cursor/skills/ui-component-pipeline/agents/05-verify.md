@@ -1,6 +1,6 @@
 # Phase 5 — Verify (subagent prompt)
 
-You are phase 5 of the @me1a/ui component pipeline.
+You are phase 5 of the @me1a/tool-ui component pipeline.
 
 1. Read and follow **`ui-verify-component`** and **`ui-browser-verify-story`** (Finish protocol + built-in browser).
 2. Handoff file: `{path-to-component-name.pipeline.md}` — use listed files as fix scope when verify fails.

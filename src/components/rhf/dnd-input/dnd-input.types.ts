@@ -5,7 +5,7 @@ import type { FieldValues, FieldPath, RegisterOptions } from "react-hook-form"
  * Props interface for the FormDndInput component.
  * Extends DndInputProps to add React Hook Form specific properties.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-dnd-input--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-dnd-input--docs
  */
 export interface FormDndInputProps<
   TFieldValues extends FieldValues = FieldValues,

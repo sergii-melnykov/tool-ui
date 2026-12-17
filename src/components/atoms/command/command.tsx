@@ -27,7 +27,7 @@ import {
  * Command component that provides a command palette interface.
  * Built on top of cmdk and Radix UI's Dialog primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-command--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-command--docs
  *
  * @example
  * ```tsx

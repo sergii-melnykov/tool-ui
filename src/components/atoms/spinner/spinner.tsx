@@ -6,7 +6,7 @@ import { cn } from "@/utils/index"
 /**
  * Loading indicator for async UI states. Compose with `data-icon` inside buttons and badges.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-spinner--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-spinner--docs
  *
  * @example
  * ```tsx

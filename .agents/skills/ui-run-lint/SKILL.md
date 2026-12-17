@@ -1,13 +1,13 @@
 ---
 name: ui-run-lint
 description: |
-  Run ESLint for @me1a/ui (npm run lint) and fix issues in source files. Use when the user picks Run lint
+  Run ESLint for @me1a/tool-ui (npm run lint) and fix issues in source files. Use when the user picks Run lint
   or asks to lint the project or fix ESLint errors. Never rewrite eslint.config.mjs, tsconfig.eslint.json,
   or .eslintignore unless the user explicitly asks to change ESLint setup.
 disable-model-invocation: true
 ---
 
-# Run lint — @me1a/ui
+# Run lint — @me1a/tool-ui
 
 ## Command
 

@@ -1,12 +1,12 @@
 ---
 name: ui-run-tests
 description: |
-  Run Vitest tests for @me1a/ui (npm test). Use when the user picks Run tests or asks to run
+  Run Vitest tests for @me1a/tool-ui (npm test). Use when the user picks Run tests or asks to run
   unit tests or fix failing tests.
 disable-model-invocation: true
 ---
 
-# Run tests — @me1a/ui
+# Run tests — @me1a/tool-ui
 
 ## Commands
 

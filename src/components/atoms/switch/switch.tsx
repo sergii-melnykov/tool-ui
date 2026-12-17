@@ -11,7 +11,7 @@ import { switchThumbVariants, switchVariants } from "./switch.variants"
  * Switch component that provides a toggle input control.
  * Built on top of Radix UI's Switch primitive.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-switch--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-switch--docs
  *
  * @example
  * ```tsx

@@ -23,7 +23,7 @@ export type PageLoaderProps = {
 /**
  * PageLoader component for displaying a loading indicator.
  *
- * @url https://sergii-melnykov.github.io/ui/?path=/docs/atoms-page-loader--docs
+ * @url https://sergii-melnykov.github.io/tool-ui/?path=/docs/atoms-page-loader--docs
  *
  */
 
