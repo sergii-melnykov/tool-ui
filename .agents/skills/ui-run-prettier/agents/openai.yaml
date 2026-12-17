@@ -1,0 +1,3 @@
+interface:
+  display_name: "Run prettier"
+  short_description: "Format sources with Prettier — never rewrite prettier config or ignores"

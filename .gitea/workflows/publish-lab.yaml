@@ -1,0 +1,39 @@
+name: publish-lab
+
+# Builds @me1a/tool-ui and publishes it to the lab Verdaccio https://npm.lab.local.
+# A tag vX.Y.Z publishes that version; "Run workflow" on a branch publishes the
+# version in its package.json. The dist-tag is chosen by .gitea/scripts/publish.sh.
+# npmjs publishing stays on GitHub (.github/workflows/deploy.yaml).
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
+
+jobs:
+  publish:
+    runs-on: lab-release
+    container:
+      image: git.lab.local/lab/tool-ci-image:1.0.0@sha256:7a4dbed2a4cbc24d7c6702a9b8715a1c19895bc094972651ce0f08c386607133
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      # The lockfile points at registry.npmjs.org; npm swaps that host for the
+      # configured registry (replace-registry-host defaults to npmjs).
+      - name: Install dependencies
+        run: npm ci --registry https://npm.lab.local/ --ignore-scripts --no-audit --no-fund
+
+      - name: Build package
+        run: npm run build
+
+      - name: Publish package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_LAB_TOKEN }}
+        run: bash .gitea/scripts/publish.sh

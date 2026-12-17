@@ -1,0 +1,3 @@
+interface:
+  display_name: "Create tests"
+  short_description: "Vitest tests — fix lint in tests, not eslint/prettier config"

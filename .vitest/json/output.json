@@ -1,0 +1,128 @@
+{
+  "numTotalTestSuites": 3,
+  "numPassedTestSuites": 3,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 8,
+  "numPassedTests": 8,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791283863928,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography renders paragraph text by default",
+          "status": "passed",
+          "title": "renders paragraph text by default",
+          "duration": 16.951911999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography maps heading variants to semantic heading elements",
+          "status": "passed",
+          "title": "maps heading variants to semantic heading elements",
+          "duration": 53.87703499999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography maps blockquote variant to blockquote element",
+          "status": "passed",
+          "title": "maps blockquote variant to blockquote element",
+          "duration": 1.7075509999999667,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography maps list variant to ul element",
+          "status": "passed",
+          "title": "maps list variant to ul element",
+          "duration": 5.014817999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography maps inline-code variant to code element",
+          "status": "passed",
+          "title": "maps inline-code variant to code element",
+          "duration": 1.465522999999962,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography allows overriding the semantic element with as",
+          "status": "passed",
+          "title": "allows overriding the semantic element with as",
+          "duration": 1.18817399999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Typography"],
+          "fullName": "Typography applies custom className",
+          "status": "passed",
+          "title": "applies custom className",
+          "duration": 4.7212749999999915,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["TypographyTable"],
+          "fullName": "TypographyTable renders table with styled cells",
+          "status": "passed",
+          "title": "renders table with styled cells",
+          "duration": 6.631853999999976,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791283864427,
+      "endTime": 1791283864518.6318,
+      "status": "passed",
+      "message": "",
+      "name": "/home/sergii/projects/ui/src/components/atoms/typography/typography.test.tsx"
+    }
+  ]
+}

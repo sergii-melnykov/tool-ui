@@ -1,0 +1,3 @@
+interface:
+  display_name: "Create component"
+  short_description: "Add or scaffold a component; browser-check if stories already exist"
