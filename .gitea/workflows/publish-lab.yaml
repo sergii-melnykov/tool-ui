@@ -3,7 +3,7 @@ name: publish-lab
 # Builds @me1a/tool-ui and publishes it to the lab Verdaccio https://npm.lab.local.
 # A tag vX.Y.Z publishes that version; "Run workflow" on a branch publishes the
 # version in its package.json. The dist-tag is chosen by .gitea/scripts/publish.sh.
-# npmjs publishing stays on GitHub (.github/workflows/deploy.yaml).
+# npmjs publishing (.github/workflows/deploy.yaml) is disabled.
 
 on:
   push:
