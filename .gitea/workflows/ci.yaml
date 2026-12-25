@@ -1,14 +1,14 @@
 name: ci
 
-# Checks of a pull request into main: when it opens and at each push to its branch. A push
+# Checks of a pull request: when it opens and at each push to its branch. A push
 # without a pull request starts nothing. Runner lab-check, no secrets.
 # Branch protection requires the status "ci / checks (pull_request)", so the names `ci`
 # and `checks` stay. A merge is fast-forward only: main gets the sha that was checked
 # here, and publish-lab.yaml does not repeat the checks.
+# No `branches` filter: for a pull request into any other branch Gitea would set this
+# status to "skipped", and branch protection takes a skipped status for a green one.
 on:
   pull_request:
-    branches:
-      - main
   # Manual run on any branch (Actions > ci > Run workflow).
   workflow_dispatch:
 
