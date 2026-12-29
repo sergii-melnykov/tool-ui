@@ -92,6 +92,20 @@ export const Small: Story = {
   )
 }
 
+export const WithoutFooter: Story = {
+  render: () => (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Card without a footer</CardTitle>
+        <CardDescription>The bottom padding matches the top one.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-card-foreground">The content does not touch the edge.</p>
+      </CardContent>
+    </Card>
+  )
+}
+
 export const WithImage: Story = {
   render: () => (
     <Card className="w-full max-w-sm overflow-hidden pt-0">

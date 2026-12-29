@@ -4873,6 +4873,17 @@
       "tags": ["dev", "test", "manifest", "autodocs"],
       "exportName": "Small"
     },
+    "molecules-card--without-footer": {
+      "type": "story",
+      "subtype": "story",
+      "id": "molecules-card--without-footer",
+      "name": "Without Footer",
+      "title": "Molecules/Card",
+      "importPath": "./src/components/molecules/card/card.stories.tsx",
+      "componentPath": "./src/components/molecules/card/card.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "WithoutFooter"
+    },
     "molecules-card--with-image": {
       "type": "story",
       "subtype": "story",
