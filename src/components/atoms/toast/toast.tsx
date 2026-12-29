@@ -87,7 +87,7 @@ const ToastAction = React.forwardRef<
   <ToastPrimitives.Action
     ref={ref}
     className={cn(
-      "inline-flex h-7 shrink-0 items-center justify-center rounded-sm border border-border bg-background px-2.5 text-xs font-medium transition-colors hover:bg-accent focus:outline-none focus:ring-1 focus:ring-ring disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+      "inline-flex h-7 shrink-0 items-center justify-center rounded-sm border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
       className
     )}
     {...props}
@@ -102,7 +102,7 @@ const ToastClose = React.forwardRef<
   <ToastPrimitives.Close
     ref={ref}
     className={cn(
-      "inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-foreground opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-ring group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-foreground opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-1 focus:ring-ring group-[.destructive]:text-destructive-foreground group-[.destructive]:focus:ring-destructive-foreground group-[.success]:text-success-foreground group-[.success]:focus:ring-success-foreground",
       className
     )}
     toast-close=""
@@ -120,7 +120,10 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Title
     ref={ref}
-    className={cn("text-sm font-medium leading-5 text-muted-foreground", className)}
+    className={cn(
+      "text-sm font-medium leading-5 text-muted-foreground group-[.destructive]:text-destructive-foreground group-[.success]:text-success-foreground",
+      className
+    )}
     {...props}
   />
 ))
@@ -132,7 +135,10 @@ const ToastDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Description
     ref={ref}
-    className={cn("text-xs leading-4 text-muted-foreground", className)}
+    className={cn(
+      "text-xs leading-4 text-muted-foreground group-[.destructive]:text-destructive-foreground group-[.success]:text-success-foreground",
+      className
+    )}
     {...props}
   />
 ))
