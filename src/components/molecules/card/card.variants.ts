@@ -5,8 +5,8 @@ export const cardVariants = cva(
   {
     variants: {
       size: {
-        default: "pt-4 pb-4 has-data-[slot=card-footer]:pb-0",
-        sm: "gap-3 pt-3 pb-3 has-data-[slot=card-footer]:pb-0"
+        default: "pt-4 [:where(&:not(:has([data-slot=card-footer])))]:pb-4",
+        sm: "gap-3 pt-3 [:where(&:not(:has([data-slot=card-footer])))]:pb-3"
       }
     },
     defaultVariants: {
