@@ -65,6 +65,27 @@ function cellText(value: unknown): React.ReactNode {
   return null
 }
 
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" })
+
+/** A value that has no place in an order: such rows stay at the end in both directions. */
+function sortValue(value: unknown): unknown {
+  if (value === null || value === "" || (typeof value === "number" && Number.isNaN(value))) {
+    return undefined
+  }
+  return value
+}
+
+/**
+ * One order for every column: numbers, dates and booleans by value, anything else as text
+ * by the rules of the language, without case and with numbers inside text by their value.
+ */
+function compareValues(a: unknown, b: unknown): number {
+  if (typeof a === "number" && typeof b === "number") return a - b
+  if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime()
+  if (typeof a === "boolean" && typeof b === "boolean") return Number(a) - Number(b)
+  return collator.compare(String(a), String(b))
+}
+
 const SORT_ICON = { asc: ArrowUp, desc: ArrowDown } as const
 const ARIA_SORT = { asc: "ascending", desc: "descending" } as const
 
@@ -144,8 +165,11 @@ export function DataTable<TData extends DataTableRow>({
     () =>
       columns.map((column) => ({
         id: column.id,
-        accessorFn: (row: TData) => column.accessor?.(row),
-        enableSorting: Boolean(column.sortable)
+        accessorFn: (row: TData) => sortValue(column.accessor?.(row)),
+        enableSorting: Boolean(column.sortable),
+        sortFn: (rowA, rowB, columnId) =>
+          compareValues(rowA.getValue(columnId), rowB.getValue(columnId)),
+        sortUndefined: "last" as const
       })),
     [columns]
   )
