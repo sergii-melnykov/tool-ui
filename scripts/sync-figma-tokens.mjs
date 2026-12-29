@@ -211,9 +211,8 @@ export function buildThemeContract(tokens, css) {
       overrideSurface:
         "In app globals.css, set semantic variables inside @layer base :root and .dark only",
       keepInApp: [
-        "@import tailwindcss",
-        "@source for app components and @me1a/tool-ui/dist for class scanning",
-        "Optional: duplicate @theme inline only if you fork the full Tailwind bridge"
+        "@import tailwindcss, then @import @me1a/tool-ui/styles/globals.css",
+        "@source for app components; the stylesheet registers @me1a/tool-ui itself"
       ],
       avoid: [
         "Raw palette utilities (bg-blue-500) in product UI",

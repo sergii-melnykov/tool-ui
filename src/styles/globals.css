@@ -1,5 +1,13 @@
-@import "tailwindcss";
-@config "../../tailwind.config.js";
+/*
+ * Stylesheet of @me1a/tool-ui. An app imports it after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@me1a/tool-ui/styles/globals.css";
+ *
+ * It registers the package as a source of class names, so the app needs no @source for it.
+ */
+@import "tw-animate-css";
+@source "../";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -65,7 +65,6 @@ const eslintConfig = defineConfig([
     "vite.config.mjs",
     "tsup.config.ts",
     "tsdown.config.mjs",
-    "tailwind.config.js",
     "postcss.config.mjs",
     "components.json"
   ])
