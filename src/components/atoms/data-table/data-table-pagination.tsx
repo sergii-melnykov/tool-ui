@@ -37,8 +37,14 @@ export function DataTablePagination({
   pageSizeLabel = "Rows per page",
   className
 }: DataTablePaginationProps) {
-  const from = total === 0 ? 0 : (page - 1) * pageSize + 1
-  const to = Math.min(page * pageSize, total)
+  // A page after the last (the list shrank) is shown as the last one.
+  const lastPage = Math.max(1, Math.ceil(total / pageSize))
+  const current = Math.min(Math.max(page, 1), lastPage)
+  const from = total === 0 ? 0 : (current - 1) * pageSize + 1
+  const to = Math.min(current * pageSize, total)
+  const sizes = pageSizeOptions.includes(pageSize)
+    ? pageSizeOptions
+    : [...pageSizeOptions, pageSize].sort((a, b) => a - b)
 
   return (
     <div
@@ -57,7 +63,7 @@ export function DataTablePagination({
               onPageSizeChange(Number(event.target.value))
             }}
           >
-            {pageSizeOptions.map((option) => (
+            {sizes.map((option) => (
               <NativeSelectOption key={option} value={String(option)}>
                 {option}
               </NativeSelectOption>
@@ -73,9 +79,9 @@ export function DataTablePagination({
           variant="outline"
           size="icon-sm"
           aria-label={previousLabel}
-          disabled={disabled || page <= 1}
+          disabled={disabled || current <= 1}
           onClick={() => {
-            onPageChange(page - 1)
+            onPageChange(current - 1)
           }}
         >
           <ChevronLeft aria-hidden="true" className="rtl:rotate-180" />
@@ -84,9 +90,9 @@ export function DataTablePagination({
           variant="outline"
           size="icon-sm"
           aria-label={nextLabel}
-          disabled={disabled || to >= total}
+          disabled={disabled || current >= lastPage}
           onClick={() => {
-            onPageChange(page + 1)
+            onPageChange(current + 1)
           }}
         >
           <ChevronRight aria-hidden="true" className="rtl:rotate-180" />

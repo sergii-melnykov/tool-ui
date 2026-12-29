@@ -142,9 +142,20 @@ export function DataTable<TData extends DataTableRow>({
   const [ownSelection, setOwnSelection] = React.useState<RowSelectionState>({})
   const [ownPagination, setOwnPagination] = React.useState(defaultPagination)
 
-  const currentPagination = pagination ?? ownPagination
-  const paged = currentPagination !== undefined
+  const givenPagination = pagination ?? ownPagination
+  const paged = givenPagination !== undefined
   const total = manualPagination ? (rowCount ?? data.length) : data.length
+  // The table cuts the rows itself: a page after the last (the data shrank) is the last one.
+  const currentPagination =
+    givenPagination && !manualPagination
+      ? {
+          page: Math.min(
+            Math.max(givenPagination.page, 1),
+            Math.max(1, Math.ceil(total / givenPagination.pageSize))
+          ),
+          pageSize: givenPagination.pageSize
+        }
+      : givenPagination
 
   const changePagination = (next: DataTablePaginationState) => {
     if (pagination === undefined) setOwnPagination(next)
