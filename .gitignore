@@ -13,3 +13,5 @@ storybook-static
 
 #env
 .env
+# tool-dev-agents run artifacts
+.agents/runs/

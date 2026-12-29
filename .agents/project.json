@@ -1,0 +1,23 @@
+{
+  "$schema": "../../tool-dev-agents/schemas/project-manifest.schema.json",
+  "name": "tool-ui",
+  "targetBranch": "main",
+  "docs": {
+    "glossary": "GLOSSARY.md",
+    "specs": "docs/specs",
+    "adr": "docs/adr"
+  },
+  "scopes": [
+    {
+      "path": ".",
+      "kind": "package",
+      "language": "typescript",
+      "strictPaths": ["src/hooks/**", "src/utils/**"],
+      "commands": {
+        "test": "nice -n 10 npx vitest run",
+        "verify": "npm run validate:tokens && nice -n 10 npm run verify && nice -n 10 npm test && nice -n 10 npm run build",
+        "fix": "npm run lint:fix && npm run format:fix"
+      }
+    }
+  ]
+}
