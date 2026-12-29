@@ -1,23 +1,33 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import { Avatar, AvatarImage, AvatarFallback } from "./avatar"
 
 describe("Avatar", () => {
-  it("renders avatar with image", async () => {
-    render(
-      <Avatar>
-        <AvatarImage
-          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-          alt="Test avatar"
-        />
-      </Avatar>
-    )
-    const image = await waitFor(() => {
-      const img = document.querySelector("img")
-      if (!img) throw new Error("image not mounted")
-      fireEvent.load(img)
-      return screen.getByAltText("Test avatar")
-    })
-    expect(image).toHaveAttribute("src")
+  it("renders avatar with image", () => {
+    // jsdom never loads an image; Radix mounts the <img> only once a probe image is loaded.
+    class LoadedImage {
+      complete = true
+      naturalWidth = 1
+      src = ""
+      crossOrigin: string | null = null
+      referrerPolicy = ""
+      addEventListener() {}
+      removeEventListener() {}
+    }
+    const originalImage = window.Image
+    window.Image = LoadedImage as unknown as typeof window.Image
+    try {
+      render(
+        <Avatar>
+          <AvatarImage
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Test avatar"
+          />
+        </Avatar>
+      )
+      expect(screen.getByAltText("Test avatar")).toHaveAttribute("src")
+    } finally {
+      window.Image = originalImage
+    }
   })
 
   it("renders avatar with fallback", () => {

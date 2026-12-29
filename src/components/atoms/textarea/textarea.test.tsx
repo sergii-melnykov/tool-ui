@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react"
+import { act, render, screen, fireEvent } from "@testing-library/react"
 import { Textarea } from "./textarea"
 
 describe("Textarea", () => {
@@ -18,10 +18,14 @@ describe("Textarea", () => {
     render(<Textarea />)
     const textarea = screen.getByRole("textbox")
 
-    fireEvent.focus(textarea)
+    act(() => {
+      textarea.focus()
+    })
     expect(textarea).toHaveFocus()
 
-    fireEvent.blur(textarea)
+    act(() => {
+      textarea.blur()
+    })
     expect(textarea).not.toHaveFocus()
   })
 

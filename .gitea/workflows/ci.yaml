@@ -42,8 +42,9 @@ jobs:
       - name: Verify (lint, format, typecheck)
         run: npm run verify
 
-      # Vitest is paused while components are redesigned one by one; add `npm test` before
-      # shipping test coverage.
+      - name: Test
+        run: npm test
+
       - name: Build package
         run: npm run build
 

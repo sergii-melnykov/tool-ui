@@ -12,3 +12,8 @@ class ResizeObserverMock {
 vi.stubGlobal("ResizeObserver", ResizeObserverMock)
 
 Element.prototype.scrollIntoView = vi.fn()
+
+// jsdom has no pointer capture; Radix calls it on pointer events.
+Element.prototype.hasPointerCapture = () => false
+Element.prototype.setPointerCapture = () => {}
+Element.prototype.releasePointerCapture = () => {}

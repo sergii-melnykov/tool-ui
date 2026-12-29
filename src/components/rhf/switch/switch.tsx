@@ -57,6 +57,8 @@ export function FormSwitch<
             <Switch
               checked={field.value}
               onCheckedChange={field.onChange}
+              onBlur={field.onBlur}
+              ref={field.ref}
               disabled={disabled ?? readOnly}
               aria-label={ariaLabel}
               aria-describedby={ariaDescribedby}

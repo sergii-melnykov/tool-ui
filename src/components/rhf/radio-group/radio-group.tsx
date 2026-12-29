@@ -89,6 +89,7 @@ export function FormRadioGroup<
           <FormControl>
             <RadioGroup
               onValueChange={field.onChange}
+              onBlur={field.onBlur}
               defaultValue={field.value}
               disabled={disabled ?? readOnly}
               aria-label={ariaLabel}

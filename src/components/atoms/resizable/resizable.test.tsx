@@ -33,7 +33,7 @@ describe("Resizable", () => {
       </ResizablePanelGroup>
     )
 
-    const handle = document.querySelector("[data-panel-resize-handle-id]")
-    expect(handle).toBeInTheDocument()
+    const handle = screen.getByRole("separator")
+    expect(handle.querySelector("svg")).toBeInTheDocument()
   })
 })
