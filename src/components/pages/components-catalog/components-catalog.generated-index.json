@@ -240,6 +240,28 @@
       "tags": ["dev", "test", "manifest", "autodocs"],
       "exportName": "Destructive"
     },
+    "atoms-alert--success": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-alert--success",
+      "name": "Success",
+      "title": "Atoms/Alert",
+      "importPath": "./src/components/atoms/alert/alert.stories.tsx",
+      "componentPath": "./src/components/atoms/alert/alert.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Success"
+    },
+    "atoms-alert--warning": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-alert--warning",
+      "name": "Warning",
+      "title": "Atoms/Alert",
+      "importPath": "./src/components/atoms/alert/alert.stories.tsx",
+      "componentPath": "./src/components/atoms/alert/alert.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Warning"
+    },
     "atoms-alert--with-action": {
       "type": "story",
       "subtype": "story",
@@ -1895,7 +1917,7 @@
       "name": "Design Spec",
       "title": "Atoms/DataTable",
       "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
-      "componentPath": "./src/components/atoms/data-table/data-table-demo.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
       "tags": ["dev", "test", "manifest", "autodocs"],
       "exportName": "DesignSpec"
     },
@@ -1906,9 +1928,75 @@
       "name": "Default",
       "title": "Atoms/DataTable",
       "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
-      "componentPath": "./src/components/atoms/data-table/data-table-demo.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
       "tags": ["dev", "test", "manifest", "autodocs"],
       "exportName": "Default"
+    },
+    "atoms-datatable--manual-sorting": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-datatable--manual-sorting",
+      "name": "Manual sorting",
+      "title": "Atoms/DataTable",
+      "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "ManualSorting"
+    },
+    "atoms-datatable--loading": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-datatable--loading",
+      "name": "Loading",
+      "title": "Atoms/DataTable",
+      "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Loading"
+    },
+    "atoms-datatable--empty": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-datatable--empty",
+      "name": "Empty",
+      "title": "Atoms/DataTable",
+      "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Empty"
+    },
+    "atoms-datatable--with-pages": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-datatable--with-pages",
+      "name": "With pages",
+      "title": "Atoms/DataTable",
+      "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "WithPages"
+    },
+    "atoms-datatable--manual-pagination": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-datatable--manual-pagination",
+      "name": "Manual pagination",
+      "title": "Atoms/DataTable",
+      "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "ManualPagination"
+    },
+    "atoms-datatable--pagination-alone": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-datatable--pagination-alone",
+      "name": "Pagination alone",
+      "title": "Atoms/DataTable",
+      "importPath": "./src/components/atoms/data-table/data-table.stories.tsx",
+      "componentPath": "./src/components/atoms/data-table/data-table.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "PaginationAlone"
     },
     "atoms-date-picker--docs": {
       "id": "atoms-date-picker--docs",
@@ -2821,6 +2909,17 @@
       "componentPath": "./src/components/atoms/native-select/native-select.tsx",
       "tags": ["dev", "test", "manifest", "autodocs"],
       "exportName": "WithGroups"
+    },
+    "atoms-nativeselect--full-width": {
+      "type": "story",
+      "subtype": "story",
+      "id": "atoms-nativeselect--full-width",
+      "name": "Full width",
+      "title": "Atoms/NativeSelect",
+      "importPath": "./src/components/atoms/native-select/native-select.stories.tsx",
+      "componentPath": "./src/components/atoms/native-select/native-select.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "FullWidth"
     },
     "atoms-nativeselect--disabled": {
       "type": "story",
@@ -5265,6 +5364,37 @@
       "componentPath": "./src/components/organisms/sidebar/sidebar.tsx",
       "tags": ["dev", "test", "manifest", "autodocs"],
       "exportName": "NonCollapsible"
+    },
+    "organisms-themetoggle--docs": {
+      "id": "organisms-themetoggle--docs",
+      "title": "Organisms/ThemeToggle",
+      "name": "Docs",
+      "importPath": "./src/components/organisms/theme-toggle/theme-toggle.stories.tsx",
+      "type": "docs",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "storiesImports": []
+    },
+    "organisms-themetoggle--default": {
+      "type": "story",
+      "subtype": "story",
+      "id": "organisms-themetoggle--default",
+      "name": "Default",
+      "title": "Organisms/ThemeToggle",
+      "importPath": "./src/components/organisms/theme-toggle/theme-toggle.stories.tsx",
+      "componentPath": "./src/components/organisms/theme-toggle/theme-toggle.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "Default"
+    },
+    "organisms-themetoggle--custom-labels": {
+      "type": "story",
+      "subtype": "story",
+      "id": "organisms-themetoggle--custom-labels",
+      "name": "Custom labels",
+      "title": "Organisms/ThemeToggle",
+      "importPath": "./src/components/organisms/theme-toggle/theme-toggle.stories.tsx",
+      "componentPath": "./src/components/organisms/theme-toggle/theme-toggle.tsx",
+      "tags": ["dev", "test", "manifest", "autodocs"],
+      "exportName": "CustomLabels"
     },
     "form-checkbox--docs": {
       "id": "form-checkbox--docs",

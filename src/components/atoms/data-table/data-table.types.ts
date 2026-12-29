@@ -43,7 +43,11 @@ export interface DataTableProps<TData extends DataTableRow> {
 
   /** Adds a column of checkboxes. */
   selectable?: boolean
-  /** Ids of the selected rows (controlled). Leave out for a selection kept by the table. */
+  /**
+   * Ids of the selected rows (controlled). Leave out for a selection kept by the table.
+   * An id stays selected while its row is not in `data` (another page, or a deleted row):
+   * the caller drops the ids it no longer wants.
+   */
   selectedIds?: string[]
   onSelectionChange?: (selectedIds: string[]) => void
   /** Accessible name of the checkbox of a row. Default: "Select row". */

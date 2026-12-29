@@ -279,10 +279,6 @@
       "types": "./dist/accordion/index.d.mts",
       "import": "./dist/accordion/index.mjs"
     },
-    "./theme-toggle": {
-      "types": "./dist/theme-toggle/index.d.mts",
-      "import": "./dist/theme-toggle/index.mjs"
-    },
     "./tabs": {
       "types": "./dist/tabs/index.d.mts",
       "import": "./dist/tabs/index.mjs"
@@ -294,6 +290,10 @@
     "./card": {
       "types": "./dist/card/index.d.mts",
       "import": "./dist/card/index.mjs"
+    },
+    "./theme-toggle": {
+      "types": "./dist/theme-toggle/index.d.mts",
+      "import": "./dist/theme-toggle/index.mjs"
     },
     "./sidebar": {
       "types": "./dist/sidebar/index.d.mts",

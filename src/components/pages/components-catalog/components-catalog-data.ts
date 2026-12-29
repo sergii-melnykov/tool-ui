@@ -83,7 +83,8 @@ export const ALL_COMPONENTS = [
   "Resizable",
   "Stack",
   "Toaster",
-  "Typography"
+  "Typography",
+  "Theme Toggle"
 ] as const
 
 /** Library-only components with no matching shadcn/ui docs page. */

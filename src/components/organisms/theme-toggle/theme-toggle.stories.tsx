@@ -5,7 +5,7 @@ import { ThemeToggle } from "./theme-toggle"
 import type { ThemeToggleValue } from "./theme-toggle.types"
 
 const meta: Meta<typeof ThemeToggle> = {
-  title: "Molecules/ThemeToggle",
+  title: "Organisms/ThemeToggle",
   component: ThemeToggle,
   tags: ["autodocs"],
   parameters: { layout: "centered" }

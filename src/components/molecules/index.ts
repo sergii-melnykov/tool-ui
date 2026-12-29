@@ -3,4 +3,3 @@
 export * from "./card"
 export * from "./navigation-menu"
 export * from "./tabs"
-export * from "./theme-toggle"

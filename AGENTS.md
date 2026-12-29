@@ -29,7 +29,7 @@ scripts/                   exports, catalog, tokens, release
 1. A component keeps the name and the parts of its shadcn/ui counterpart. Terms: [GLOSSARY.md](GLOSSARY.md).
 2. Colours are semantic tokens only (`bg-background`, `text-muted-foreground`). No palette utility in a component.
 3. A token changes in `tokens/figma-mode.json`; `npm run sync:tokens` writes the `:root` and `.dark` blocks of `src/styles/globals.css`. Never edit those blocks by hand.
-4. A new or removed component folder: `npm run sync:exports` (the `exports` of `package.json`) and `npm run build:catalog`.
+4. A new or removed component folder: `npm run sync:exports` (the `exports` of `package.json`). A new, removed or renamed story: `npm run build-storybook`, then `npm run build:catalog`; the catalog is read from the Storybook build. `npm run validate:catalog` checks it.
 5. Every exported component has a story. A component with behaviour has a test next to it.
 6. Tailwind 4 syntax: a CSS variable in a utility is `w-(--name)`, not `w-[--name]`.
 
