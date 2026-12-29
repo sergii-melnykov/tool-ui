@@ -5,11 +5,19 @@ import { ChevronDown } from "lucide-react"
 function NativeSelect({
   className,
   size = "default",
+  fullWidth = false,
   ...props
-}: Omit<React.ComponentProps<"select">, "size"> & { size?: "sm" | "default" }) {
+}: Omit<React.ComponentProps<"select">, "size"> & {
+  size?: "sm" | "default"
+  /** The select takes the width of its container instead of the width of its content. */
+  fullWidth?: boolean
+}) {
   return (
     <div
-      className="group/native-select relative w-fit has-[select:disabled]:opacity-50"
+      className={cn(
+        "group/native-select relative has-[select:disabled]:opacity-50",
+        fullWidth ? "w-full" : "w-fit"
+      )}
       data-slot="native-select-wrapper"
     >
       <select

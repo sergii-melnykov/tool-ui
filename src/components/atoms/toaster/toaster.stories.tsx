@@ -23,6 +23,7 @@ function ToastDemo() {
       <Button
         onClick={() => {
           toast({
+            variant: "success",
             icon: <CircleCheck />,
             description: "Event has been created",
             action: <ToastAction altText="Undo">Undo</ToastAction>

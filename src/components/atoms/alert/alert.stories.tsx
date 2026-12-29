@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { AlertCircle, CircleCheck } from "lucide-react"
+import { AlertCircle, CheckCircle2, CircleCheck, TriangleAlert } from "lucide-react"
 
 import { Button } from "@/components/atoms/button/button"
 
@@ -14,7 +14,7 @@ const meta: Meta<typeof Alert> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["default", "destructive"]
+      options: ["default", "destructive", "success", "warning"]
     }
   }
 }
@@ -52,6 +52,26 @@ export const Destructive: Story = {
       <AlertDescription>
         Your payment could not be processed. Please check your payment method and try again.
       </AlertDescription>
+    </Alert>
+  )
+}
+
+export const Success: Story = {
+  render: () => (
+    <Alert variant="success" role="status" className="max-w-md">
+      <CheckCircle2 />
+      <AlertTitle>Import finished</AlertTitle>
+      <AlertDescription>All 240 rows were imported.</AlertDescription>
+    </Alert>
+  )
+}
+
+export const Warning: Story = {
+  render: () => (
+    <Alert variant="warning" className="max-w-md">
+      <TriangleAlert />
+      <AlertTitle>Unsaved changes</AlertTitle>
+      <AlertDescription>Publish again to make the last edit visible.</AlertDescription>
     </Alert>
   )
 }

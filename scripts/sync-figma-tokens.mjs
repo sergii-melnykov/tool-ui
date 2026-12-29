@@ -35,6 +35,8 @@ const TOKEN_ORDER = [
   "destructive-foreground",
   "warning",
   "warning-foreground",
+  "success",
+  "success-foreground",
   "border",
   "input",
   "ring",

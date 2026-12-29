@@ -64,6 +64,18 @@ export const WithGroups: Story = {
   )
 }
 
+export const FullWidth: Story = {
+  name: "Full width",
+  render: () => (
+    <div className="w-80">
+      <NativeSelect fullWidth defaultValue="apple">
+        <NativeSelectOption value="apple">Apple</NativeSelectOption>
+        <NativeSelectOption value="banana">Banana</NativeSelectOption>
+      </NativeSelect>
+    </div>
+  )
+}
+
 export const Disabled: Story = {
   render: () => (
     <NativeSelect disabled defaultValue="disabled">

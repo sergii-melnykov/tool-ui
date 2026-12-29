@@ -151,6 +151,22 @@
       ]
     },
     {
+      "name": "success",
+      "cssVariable": "--success",
+      "scopes": [
+        ":root",
+        ".dark"
+      ]
+    },
+    {
+      "name": "success-foreground",
+      "cssVariable": "--success-foreground",
+      "scopes": [
+        ":root",
+        ".dark"
+      ]
+    },
+    {
       "name": "border",
       "cssVariable": "--border",
       "scopes": [
@@ -300,6 +316,8 @@
     "--color-destructive-foreground",
     "--color-warning",
     "--color-warning-foreground",
+    "--color-success",
+    "--color-success-foreground",
     "--color-muted",
     "--color-muted-foreground",
     "--color-accent",
@@ -374,6 +392,8 @@
       "destructive-foreground": "oklch(0.985 0 none)",
       "warning": "oklch(0.84 0.16 84)",
       "warning-foreground": "oklch(0.28 0.07 46)",
+      "success": "oklch(0.5 0.14 150)",
+      "success-foreground": "oklch(0.985 0 0)",
       "border": "oklch(0.922 0 none)",
       "input": "oklch(0.922 0 none)",
       "ring": "oklch(0.556 0 none)",
@@ -411,6 +431,8 @@
       "destructive-foreground": "oklch(0.985 0 none)",
       "warning": "oklch(0.41 0.11 46)",
       "warning-foreground": "oklch(0.99 0.02 95)",
+      "success": "oklch(0.79 0.19 151)",
+      "success-foreground": "oklch(0.21 0.05 151)",
       "border": "oklch(0.372 0 none)",
       "input": "oklch(0.204 0 none)",
       "ring": "oklch(0.556 0 none)",
