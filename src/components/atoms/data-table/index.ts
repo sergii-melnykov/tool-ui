@@ -1,1 +1,2 @@
-export { DataTableDemo, paymentsDemoData, type Payment } from "./data-table-demo"
+export * from "./data-table"
+export * from "./data-table.types"

@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react"
 
 import { Button } from "@/components/atoms/button/button"
 
-import { DataTableDemo } from "./data-table-demo"
+import { DataTableExample } from "./data-table-example"
 
 export function DataTableDesignSpec() {
   return (
@@ -38,7 +38,7 @@ export function DataTableDesignSpec() {
         <h2 className="text-xl font-semibold leading-7 text-foreground">Examples</h2>
         <div className="flex w-full flex-col items-center pt-6">
           <div className="w-full max-w-[558px]">
-            <DataTableDemo />
+            <DataTableExample />
           </div>
         </div>
       </section>
