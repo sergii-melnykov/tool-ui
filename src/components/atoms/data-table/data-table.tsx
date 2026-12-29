@@ -279,7 +279,7 @@ export function DataTable<TData extends DataTableRow>({
                       variant="ghost"
                       size="sm"
                       className={cn(
-                        "h-8 font-medium text-foreground",
+                        "h-8 text-sm font-medium text-foreground",
                         column.align === "end" ? "-me-2.5" : "-ms-2.5"
                       )}
                       onClick={() => {
