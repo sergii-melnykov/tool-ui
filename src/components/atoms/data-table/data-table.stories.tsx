@@ -87,6 +87,8 @@ export const WithPages: Story = {
     columns: paymentColumns,
     data: payments,
     getRowId: (row) => row.id,
+    rowClassName: (row) => (row.status === "Processing" ? "text-muted-foreground" : undefined),
+    enableSortingRemoval: false,
     selectable: true,
     defaultPagination: { page: 1, pageSize: 2 },
     pageSizeOptions: [2, 5]

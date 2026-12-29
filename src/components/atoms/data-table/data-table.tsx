@@ -118,10 +118,12 @@ export function DataTable<TData extends DataTableRow>({
   columns,
   data,
   getRowId,
+  rowClassName,
   sorting,
   defaultSorting = null,
   onSortingChange,
   manualSorting = false,
+  enableSortingRemoval = true,
   selectable = false,
   selectedIds,
   onSelectionChange,
@@ -199,6 +201,7 @@ export function DataTable<TData extends DataTableRow>({
       }
     },
     manualSorting,
+    enableSortingRemoval,
     // Without pages, and when the caller pages, every given row is shown.
     manualPagination: manualPagination || !paged,
     rowCount: total,
@@ -314,7 +317,11 @@ export function DataTable<TData extends DataTableRow>({
             )}
             {!loading &&
               rows.map((row) => (
-                <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() ? "selected" : undefined}
+                  className={rowClassName?.(row.original)}
+                >
                   {selectable && (
                     <TableCell className="w-10">
                       <Checkbox

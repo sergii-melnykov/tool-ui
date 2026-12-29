@@ -33,6 +33,8 @@ export interface DataTableProps<TData extends DataTableRow> {
   /** The rows. With `manualSorting` they are shown in this order. */
   data: TData[]
   getRowId: (row: TData) => string
+  /** Class added to a row of the body. `undefined`: the default classes only. */
+  rowClassName?: (row: TData) => string | undefined
 
   /** Sorting in use (controlled). `null`: none. Leave out for sorting kept by the table. */
   sorting?: DataTableSorting | null
@@ -40,6 +42,11 @@ export interface DataTableProps<TData extends DataTableRow> {
   onSortingChange?: (sorting: DataTableSorting | null) => void
   /** The caller sorts (server side): the table reports the sorting and never reorders the rows. */
   manualSorting?: boolean
+  /**
+   * The third click on a header clears the sorting. With `false` a click on the sorted column
+   * only toggles between ascending and descending. Default: true.
+   */
+  enableSortingRemoval?: boolean
 
   /** Adds a column of checkboxes. */
   selectable?: boolean
