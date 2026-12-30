@@ -4,6 +4,8 @@
 
 React component library on shadcn/ui, Tailwind 4 and Radix. Published to the lab registry `npm.lab.local`. Apps import components by entry (`@me1a/tool-ui/button`) and the stylesheet `@me1a/tool-ui/styles/globals.css`.
 
+This repo knows nothing about its consumers: no names of consuming projects or their services in docs, code, tests or fixtures, and no logic for a single consumer. Examples live here or in `app-examples`.
+
 ## Scopes
 
 | Path | Kind    | Language   |
