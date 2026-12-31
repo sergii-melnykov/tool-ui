@@ -57,7 +57,7 @@ Every package comes from the lab registry ([`.npmrc`](.npmrc)). Install: `NODE_E
 
 ## Release
 
-`npm run release -- patch|minor|major` (from a clean `main`) commits the version on the branch `release/v<version>` for a pull request into `main`. It pushes nothing and creates no tag. After the merge `admin` creates the tag `v<version>` on `main` in the web interface; the tag publishes ([`.gitea/workflows/publish-lab.yaml`](.gitea/workflows/publish-lab.yaml)). Never create or push a tag.
+`npm run release -- patch|minor|major` (from a clean `main`) commits the version on the branch `release/v<version>` for a pull request into `main`. It pushes nothing and creates no tag. After the merge `admin` creates the tag `v<version>` on `main` in the web interface; the tag publishes ([`.gitea/workflows/publish-lab.yaml`](.gitea/workflows/publish-lab.yaml)). The tag goes on the release commit: a tag runs the workflow of the commit it names, so on a commit older than the present publish workflow it runs the one of that commit. A release goes to dist-tag `latest`; when the registry has a higher `latest`, it goes to `previous`, or to `legacy-<major>` for a lower major. Never create or push a tag.
 
 ## CI rules
 
