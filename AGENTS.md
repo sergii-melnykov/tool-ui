@@ -51,7 +51,7 @@ Not configured: `archCheck`, `mutation`, `audit`, `secrets`, `e2e`.
 
 One heavy run at a time.
 
-Every package comes from the lab registry ([`.npmrc`](.npmrc)). Install: `NODE_EXTRA_CA_CERTS=$HOME/.local/share/lab/tls/rootCA.pem npm ci`. `package-lock.json` names `registry.npmjs.org`, which npm swaps for the configured registry: keep it so, the GitHub workflows install from there.
+Every package comes from the lab registry ([`.npmrc`](.npmrc)). Install: `NODE_EXTRA_CA_CERTS=$HOME/.local/share/lab/tls/rootCA.pem npm ci`. `package-lock.json` names `registry.npmjs.org`, which npm swaps for the configured registry. The GitHub workflows cannot reach the lab: they set the public registry and swap `npm.lab.local` for it.
 
 `bash .gitea/scripts/checks.sh scripts` runs the tests of the CI and release scripts; the other steps of `checks.sh` need the scanners of the job image.
 
