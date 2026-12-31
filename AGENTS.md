@@ -65,7 +65,7 @@ Every package comes from the lab registry ([`.npmrc`](.npmrc)). Install: `NODE_E
 - `.gitea/workflows/`: `ci.yaml` (pull request: `checks.sh`, verify, build, Storybook, pack check), `publish-lab.yaml` (tag), `security.yml` (nightly scan, findings in issue `security scan`).
 - `publish-lab.yaml` runs on `lab-release` and holds the registry token: no install, build or package script in its steps. Code of dependencies runs only inside [`.gitea/pack.Dockerfile`](.gitea/pack.Dockerfile). `.gitea/scripts/pack.sh` and `publish.sh` make and upload the archive; `.gitea/packages` lists what is packed.
 - `.github/workflows/` run on the GitHub mirror only: Chromatic and Storybook on GitHub Pages.
-- CI has one gate for known vulnerabilities, Trivy (`lab-scan fs`). An exception is a line in `.trivyignore` with a reason and a date.
+- CI has one gate for known vulnerabilities, Trivy (`lab-scan fs`). An exception is an entry of `.trivyignore.yaml` with a reason and a date.
 - Renovate (`renovate.json`) proposes new versions.
 
 ## Docs
