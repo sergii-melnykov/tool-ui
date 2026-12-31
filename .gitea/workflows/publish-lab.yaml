@@ -1,49 +1,73 @@
 name: publish-lab
 
-# Builds @me1a/tool-ui and publishes it to the lab Verdaccio https://npm.lab.local.
-# A tag vX.Y.Z publishes that version; "Run workflow" on main publishes the
-# version in its package.json. The commit must be on main, where only checked commits
-# get: ci.yaml ran in the pull request, nothing repeats here. The dist-tag is chosen by .gitea/scripts/publish.sh.
-# npmjs publishing (.github/workflows/deploy.yaml) is disabled.
+# A tag vX.Y.Z (or vX.Y.Z-dev.N) publishes @me1a/tool-ui to https://npm.lab.local.
+# .gitea/scripts/publish.sh chooses the dist-tag. Only `admin` can create such a tag.
+# The commit must be on main, where only checked commits get: ci.yaml ran in the pull
+# request, nothing repeats here.
+# No manual run: it would publish without a tag of `admin`. A re-run of the run of the tag
+# repeats a failed upload.
+# This job holds the registry token, so no code of a dependency runs in it: install, build and
+# `npm pack` run inside BuildKit (pack.Dockerfile), and the job uploads the finished archive.
 
 on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
 
-permissions:
-  contents: read
+# Two releases one after the other: the dist-tag ends on the later one.
+concurrency:
+  group: publish-tool-ui
+  cancel-in-progress: false
 
-env:
-  NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   publish:
     runs-on: lab-release
+    timeout-minutes: 30
+    permissions:
+      contents: read
     container:
-      image: git.lab.local/lab/tool-ci-image:1.0.0@sha256:7a4dbed2a4cbc24d7c6702a9b8715a1c19895bc094972651ce0f08c386607133
+      image: git.lab.local/lab/tool-ci-image:1.5.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    env:
+      ARCHIVES: /tmp/archives
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          # The guard below compares the tag with origin/main.
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Require a commit of main
+      - name: Require the tagged commit on main
         run: |
           if ! git merge-base --is-ancestor HEAD origin/main; then
             echo "${GITHUB_REF_NAME} is not on main: nothing is published" >&2
             exit 1
           fi
 
-      # The lockfile points at registry.npmjs.org; npm swaps that host for the
-      # configured registry (replace-registry-host defaults to npmjs).
-      - name: Install dependencies
-        run: npm ci --registry https://npm.lab.local/ --ignore-scripts --no-audit --no-fund
+      - name: Require the version of the tag
+        run: bash .gitea/scripts/publish.sh --check "${GITHUB_REF_NAME}"
 
-      - name: Build package
-        run: npm run build
+      - name: BuildKit of the lab
+        env:
+          BUILDKIT_CA: ${{ secrets.BUILDKIT_CA }}
+          BUILDKIT_CERT: ${{ secrets.BUILDKIT_CERT }}
+          BUILDKIT_KEY: ${{ secrets.BUILDKIT_KEY }}
+        run: lab-buildx-use
 
-      - name: Publish package
+      # The only secret that the build gets is the CA certificate, which is public.
+      - name: Build and pack (inside BuildKit)
+        run: |
+          docker buildx build --file .gitea/pack.Dockerfile \
+            --secret id=labca,src=/etc/ssl/certs/ca-certificates.crt \
+            --output "type=local,dest=${ARCHIVES}" .
+
+      - name: Upload the archive
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_LAB_TOKEN }}
-        run: bash .gitea/scripts/publish.sh
+          NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
+        run: bash .gitea/scripts/publish.sh "${GITHUB_REF_NAME}" "${ARCHIVES}"

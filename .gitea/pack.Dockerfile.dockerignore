@@ -1,0 +1,14 @@
+# Build context of pack.Dockerfile: the sources, without what a laptop adds to them.
+.git
+.agents
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/*.tgz
+**/.env
+**/.env.*
+**/.npmrc.local
+**/storybook-static
+**/*.log
+**/.cache

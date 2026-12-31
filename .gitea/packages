@@ -1,0 +1,4 @@
+# The packages of a release: directories from the root of the repository, one per line, in the order of
+# the upload. This repository publishes one package, its root.
+# Read by scripts/pack.sh and scripts/publish.sh.
+.
