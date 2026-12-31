@@ -7,14 +7,16 @@ name: publish-lab
 # No manual run: it would publish without a tag of `admin`. A re-run of the run of the tag
 # repeats a failed upload.
 # This job holds the registry token, so no code of a dependency runs in it: install, build and
-# `npm pack` run inside BuildKit (pack.Dockerfile), and the job uploads the finished archive.
+# `npm pack` run inside BuildKit (pack.Dockerfile). publish.sh checks what comes back and uploads an
+# archive that it packs itself from those files.
 
 on:
   push:
     tags:
       - "v*"
 
-# Two releases one after the other: the dist-tag ends on the later one.
+# Two releases one after the other: publish.sh reads the dist-tag `latest` of the registry before it
+# uploads, and must find what the run before it left there.
 concurrency:
   group: publish-tool-ui
   cancel-in-progress: false
