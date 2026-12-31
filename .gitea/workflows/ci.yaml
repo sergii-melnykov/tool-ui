@@ -17,27 +17,45 @@ concurrency:
   group: ci-tool-ui-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   checks:
     runs-on: lab-check
+    timeout-minutes: 30
+    permissions:
+      contents: read
     container:
-      image: git.lab.local/lab/tool-ci-image:1.4.0@sha256:a8ba18de349694250b7adf4183a030691f92d5a57f18c12a3ee495291d3bc283
+      image: git.lab.local/lab/tool-ci-image:1.5.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
     env:
       NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
       STORYBOOK_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # gitleaks reads the commits of the pull request.
+          fetch-depth: 0
+          # Later steps run code of dependencies: no token in .git/config.
+          persist-credentials: false
 
       - name: No consumer names
         run: lab-check-consumer-names
 
-      # The lockfile points at registry.npmjs.org; npm swaps that host for the
-      # configured registry (replace-registry-host defaults to npmjs).
+      # Before the install: no code of a dependency has run yet.
+      - name: Checks (script tests, workflows, gitleaks, lock file, Dockerfile)
+        env:
+          # Empty in a manual run: then gitleaks reads the whole tree.
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash .gitea/scripts/checks.sh
+
+      # The registry is the one of .npmrc.
       - name: Install dependencies
-        run: npm ci --registry https://npm.lab.local/ --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Validate design tokens
         run: npm run validate:tokens
@@ -53,3 +71,20 @@ jobs:
 
       - name: Build Storybook
         run: npm run build-storybook
+
+      # The packing of a release: pack.Dockerfile runs the same pack.sh after the same
+      # `npm run build`. The build writes the `exports` of package.json, and the release
+      # uploads only an archive with the committed package.json. publish.sh checks the
+      # archive and uploads nothing.
+      - name: Pack check
+        env:
+          PUBLISH_DRY_RUN: "1"
+        run: |
+          if ! git diff --exit-code -- package.json; then
+            echo "the build changes package.json: run npm run sync:exports and commit it" >&2
+            exit 1
+          fi
+          archives=$(mktemp -d)
+          version=$(jq -r .version package.json)
+          bash .gitea/scripts/pack.sh "$archives"
+          bash .gitea/scripts/publish.sh "v$version" "$archives"

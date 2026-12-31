@@ -1,0 +1,5 @@
+# actionlint knows the runners of GitHub only.
+self-hosted-runner:
+  labels:
+    - lab-check
+    - lab-release

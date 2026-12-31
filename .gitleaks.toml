@@ -1,0 +1,13 @@
+# gitleaks config: default rules. Add a narrow allowlist entry only for a proven false positive.
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+# The key of a Figma file is the id in its URL. It opens nothing without a Figma login.
+[[allowlists]]
+description = "Figma file key of the token snapshot"
+condition = "AND"
+paths = ['''^tokens/figma-mode\.json$''']
+regexTarget = "line"
+regexes = ['''"fileKey":''']

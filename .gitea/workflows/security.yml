@@ -1,0 +1,48 @@
+name: security
+
+# The nightly scan of main: secrets in the whole history, known vulnerabilities in the lock files, the
+# configuration of the Dockerfile, at severity critical and high, fixed or not. The findings are in the
+# issue "security scan" of this repository, which closes when there are none.
+# Runner lab-check: no secret, and no code of a dependency runs, because nobody starts this run.
+on:
+  schedule:
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: security-tool-ui
+  cancel-in-progress: false
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  scan:
+    runs-on: lab-check
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    container:
+      image: git.lab.local/lab/tool-ci-image:1.5.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # A manual run on another branch must not write its findings into the issue of main.
+          ref: main
+          # gitleaks reads the whole history.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The report is $HOME/security-scan.md.
+      - name: Scan
+        run: lab-scan nightly .gitea/pack.Dockerfile
+
+      # The token of the job, not a stored secret.
+      - name: Update the issue
+        env:
+          GITEA_TOKEN: ${{ github.token }}
+        run: lab-scan-issue "$HOME/security-scan.md"
