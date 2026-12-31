@@ -36,5 +36,4 @@ npm run test:watch
 
 ## Notes
 
-- **Paused:** CI and default agent verify flows skip Vitest while components are redesigned. Run tests only when the user is updating a specific component’s coverage.
-- Re-enable the Test job in [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) when the suite is green again.
+- CI runs `npm test` in [`.gitea/workflows/ci.yaml`](../../../.gitea/workflows/ci.yaml).

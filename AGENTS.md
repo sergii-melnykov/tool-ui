@@ -51,9 +51,22 @@ Not configured: `archCheck`, `mutation`, `audit`, `secrets`, `e2e`.
 
 One heavy run at a time.
 
+Every package comes from the lab registry ([`.npmrc`](.npmrc)). Install: `NODE_EXTRA_CA_CERTS=$HOME/.local/share/lab/tls/rootCA.pem npm ci`. `package-lock.json` names `registry.npmjs.org`, which npm swaps for the configured registry: keep it so, the GitHub workflows install from there.
+
+`bash .gitea/scripts/checks.sh scripts` runs the tests of the CI and release scripts; the other steps of `checks.sh` need the scanners of the job image.
+
 ## Release
 
-`npm run release -- patch|minor|major` bumps the version on the branch `release/v<version>` for a pull request into `main`. After the merge `npm run release -- tag` tags `main`; the tag publishes ([`.gitea/workflows/publish-lab.yaml`](.gitea/workflows/publish-lab.yaml)).
+`npm run release -- patch|minor|major` (from a clean `main`) commits the version on the branch `release/v<version>` for a pull request into `main`. It pushes nothing and creates no tag. After the merge `admin` creates the tag `v<version>` on `main` in the web interface; the tag publishes ([`.gitea/workflows/publish-lab.yaml`](.gitea/workflows/publish-lab.yaml)). Never create or push a tag.
+
+## CI rules
+
+- Work goes to the fork `agent/tool-ui` (remote `fork`) and enters `main` by a pull request with green `ci / checks`. Only `admin` approves and merges.
+- `.gitea/workflows/`: `ci.yaml` (pull request: `checks.sh`, verify, build, Storybook, pack check), `publish-lab.yaml` (tag), `security.yml` (nightly scan, findings in issue `security scan`).
+- `publish-lab.yaml` runs on `lab-release` and holds the registry token: no install, build or package script in its steps. Code of dependencies runs only inside [`.gitea/pack.Dockerfile`](.gitea/pack.Dockerfile). `.gitea/scripts/pack.sh` and `publish.sh` make and upload the archive; `.gitea/packages` lists what is packed.
+- `.github/workflows/` run on the GitHub mirror only: Chromatic and Storybook on GitHub Pages.
+- CI has one gate for known vulnerabilities, Trivy (`lab-scan fs`). An exception is a line in `.trivyignore` with a reason and a date.
+- Renovate (`renovate.json`) proposes new versions.
 
 ## Docs
 
