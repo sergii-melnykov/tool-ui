@@ -30,7 +30,7 @@ jobs:
     permissions:
       contents: read
     container:
-      image: git.lab.local/lab/tool-ci-image:1.5.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+      image: git.lab.local/lab/tool-ci-image:1.5.0@sha256:2dc7e70663faa00b95985bd6db18ef2a3676fe9530bead81a024eb56220b9483
     env:
       NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt
       STORYBOOK_DISABLE_TELEMETRY: "1"
