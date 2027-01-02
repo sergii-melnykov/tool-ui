@@ -4,7 +4,7 @@ name: ci
 # without a pull request starts nothing. Runner lab-check, no secrets.
 # Branch protection requires the status "ci / checks (pull_request)", so the names `ci`
 # and `checks` stay. A merge is fast-forward only: main gets the sha that was checked
-# here, and publish-lab.yaml does not repeat the checks.
+# here, and publish.yaml does not repeat the checks.
 # No `branches` filter: for a pull request into any other branch Gitea would set this
 # status to "skipped", and branch protection takes a skipped status for a green one.
 on:
@@ -37,13 +37,22 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          # gitleaks reads the commits of the pull request.
+          # gitleaks and the release commands read the commits of the pull request and the tags.
           fetch-depth: 0
           # Later steps run code of dependencies: no token in .git/config.
           persist-credentials: false
 
       - name: No consumer names
         run: lab-check-consumer-names
+
+      # A new version comes only from a complete release: the merge publishes it.
+      - name: Commits and version
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          lab-check-commits
+          lab-check-release
 
       # Before the install: no code of a dependency has run yet.
       - name: Checks (script tests, workflows, gitleaks, lock file, Dockerfile)
@@ -74,17 +83,14 @@ jobs:
 
       # The packing of a release: pack.Dockerfile runs the same pack.sh after the same
       # `npm run build`. The build writes the `exports` of package.json, and the release
-      # uploads only an archive with the committed package.json. publish.sh checks the
+      # uploads only an archive with the committed package.json. The dry run checks the
       # archive and uploads nothing.
       - name: Pack check
-        env:
-          PUBLISH_DRY_RUN: "1"
         run: |
           if ! git diff --exit-code -- package.json; then
             echo "the build changes package.json: run npm run sync:exports and commit it" >&2
             exit 1
           fi
           archives=$(mktemp -d)
-          version=$(jq -r .version package.json)
           bash .gitea/scripts/pack.sh "$archives"
-          bash .gitea/scripts/publish.sh "v$version" "$archives"
+          lab-publish-npm --dry-run "$archives"

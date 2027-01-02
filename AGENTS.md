@@ -57,13 +57,21 @@ Every package comes from the lab registry ([`.npmrc`](.npmrc)). Install: `NODE_E
 
 ## Release
 
-`npm run release -- patch|minor|major` (from a clean `main`) commits the version on the branch `release/v<version>` for a pull request into `main`. It pushes nothing and creates no tag. After the merge `admin` creates the tag `v<version>` on `main` in the web interface; the tag publishes ([`.gitea/workflows/publish-lab.yaml`](.gitea/workflows/publish-lab.yaml)). The tag goes on the release commit: a tag runs the workflow of the commit it names, so on a commit older than the present publish workflow it runs the one of that commit. A release goes to dist-tag `latest`; when the registry has a higher `latest`, it goes to `previous`, or to `legacy-<major>` for a lower major. Never create or push a tag.
+`npm run release -- patch|minor|major` needs [git-cliff](https://git-cliff.org) and starts from a clean `main` that equals `main` of `origin`. On the branch `release/v<version>` it makes one commit `chore(release): <version>` with the version and its section of `CHANGELOG.md`. After an error everything is as before. It pushes nothing; `--dry-run` shows the changelog. Then:
+
+1. Read the new section: it becomes the text of the Gitea release, and it must name no consumer. Changes go into the same commit (`git commit --amend`).
+2. Push the branch to `fork` and open a pull request into `main`. Its merge publishes.
+3. When `main` went on before the merge, delete the release branch here and in the fork, and run the command again: the release commit must stay the last one.
+
+CI creates the tag and the Gitea release after the upload: never create or push a tag, and change the version in no other way. A failed `publish` run is started again by hand on `main`: it uploads only what is missing. A release goes to dist-tag `latest`; when the registry has a higher `latest`, it goes to `previous`, or to `legacy-<major>` for a lower major.
 
 ## CI rules
 
 - Work goes to the fork `agent/tool-ui` (remote `fork`) and enters `main` by a pull request with green `ci / checks`. Only `admin` approves and merges.
-- `.gitea/workflows/`: `ci.yaml` (pull request: `checks.sh`, verify, build, Storybook, pack check), `publish-lab.yaml` (tag), `security.yml` (nightly scan, findings in issue `security scan`).
-- `publish-lab.yaml` runs on `lab-release` and holds the registry token: no install, build or package script in its steps. Code of dependencies runs only inside [`.gitea/pack.Dockerfile`](.gitea/pack.Dockerfile). `.gitea/scripts/pack.sh` and `publish.sh` make and upload the archive; `.gitea/packages` lists what is packed.
+- `.gitea/workflows/`: `ci.yaml` (pull request: `checks.sh`, verify, build, Storybook, pack check), `publish.yaml` (push to `main`; the `lab-*` commands are in the job image `tool-ci-image`), `security.yml` (nightly scan, findings in issue `security scan`).
+- `publish.yaml` runs on `lab-release` and holds the registry token: no install, build or package script in its steps. Code of dependencies runs only inside [`.gitea/pack.Dockerfile`](.gitea/pack.Dockerfile). `.gitea/scripts/pack.sh` makes the archive; `.gitea/packages` lists what is packed.
+- Commit titles are Conventional Commits; CI checks them and the changelog is made from them. Mark a breaking change with `!`.
+- `cliff.toml` is the format of the changelog, a copy of the one in the job image: never edit it here.
 - `.github/workflows/` run on the GitHub mirror only: Chromatic and Storybook on GitHub Pages.
 - CI has one gate for known vulnerabilities, Trivy (`lab-scan fs`). An exception is an entry of `.trivyignore.yaml` with a reason and a date.
 - Renovate (`renovate.json`) proposes new versions.

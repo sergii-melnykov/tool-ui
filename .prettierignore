@@ -23,6 +23,9 @@ coverage/
 # Lockfiles (avoid noisy reformats)
 package-lock.json
 
+# Written by git-cliff
+CHANGELOG.md
+
 # Agent skills, docs, and synced design tokens
 .agents/
 docs/

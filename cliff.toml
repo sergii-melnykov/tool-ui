@@ -1,0 +1,49 @@
+# The changelog of a release, made by git-cliff on the machine of the developer. The same file in
+# every release repository: the original is in tool-ci-image, lab-check-release compares the copies.
+#
+# The release command names the version and the range. A stable version takes the commits since the
+# last stable tag, with those of its prereleases; a prerelease the commits since the last tag:
+#   git cliff --tag v0.4.0 --prepend CHANGELOG.md v0.3.0..HEAD
+# CHANGELOG.md must exist, it may be empty. lab-check-release and lab-release read the section
+# `## X.Y.Z`.
+
+[changelog]
+header = "# Changelog\n"
+body = """
+
+## {{ version | trim_start_matches(pat="v") }} - {{ timestamp | date(format="%Y-%m-%d") }}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
+
+{% for commit in commits -%}
+- {% if commit.breaking %}**Breaking:** {% endif %}{% if commit.scope %}{{ commit.scope }}: {% endif %}{{ commit.message | split(pat="\n") | first | trim }}
+{% endfor %}{% endfor %}"""
+trim = true
+
+[git]
+conventional_commits = true
+# A commit from before the format was checked has the group Other.
+filter_unconventional = false
+split_commits = false
+sort_commits = "oldest"
+tag_pattern = "v[0-9].*"
+# The tags of prereleases do not split the section of the stable version after them.
+ignore_tags = "-"
+# The number orders the groups and is not printed. Every type has a group: nothing is left out but
+# release commits and merge commits.
+commit_parsers = [
+  { message = '^chore\(release\): \d', skip = true },
+  { field = "merge_commit", pattern = "true", skip = true },
+  { message = "^feat", group = "<!-- 0 -->Features" },
+  { message = "^fix", group = "<!-- 1 -->Fixes" },
+  { message = "^perf", group = "<!-- 2 -->Performance" },
+  { message = "^refactor", group = "<!-- 3 -->Refactoring" },
+  { message = "^docs", group = "<!-- 4 -->Documentation" },
+  { message = "^test", group = "<!-- 5 -->Tests" },
+  { message = "^build", group = "<!-- 6 -->Build" },
+  { message = "^ci", group = "<!-- 7 -->CI" },
+  { message = "^style", group = "<!-- 8 -->Style" },
+  { message = "^chore", group = "<!-- 9 -->Chores" },
+  { message = "^revert", group = "<!-- a -->Reverts" },
+  { message = ".*", group = "<!-- b -->Other" },
+]

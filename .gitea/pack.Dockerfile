@@ -1,5 +1,5 @@
 # Builds the package of a release and hands back its npm archive, nothing else. The job of
-# publish-lab.yaml holds the registry token, so the code of dependencies runs here, inside BuildKit,
+# publish.yaml holds the registry token, so the code of dependencies runs here, inside BuildKit,
 # which has no secret of the job. Build context: the root of the repository. By hand:
 #
 #   docker buildx build --file .gitea/pack.Dockerfile \
