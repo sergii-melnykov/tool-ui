@@ -27,7 +27,7 @@ jobs:
       contents: read
       issues: write
     container:
-      image: git.lab.local/lab/tool-ci-image:1.6.0@sha256:1f9f846a9167fa23b09daacf9100e84dfe96c744d5f5f324cd44d7247d258ba9
+      image: git.lab.local/lab/tool-ci-image:2.0.0@sha256:b02370e3f27bab94ec6262a796d6287bfcdd82e88bac5e865440003de04c70c5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:

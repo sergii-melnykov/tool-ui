@@ -34,7 +34,7 @@ jobs:
     permissions:
       contents: read
     container:
-      image: git.lab.local/lab/tool-ci-image:1.6.0@sha256:1f9f846a9167fa23b09daacf9100e84dfe96c744d5f5f324cd44d7247d258ba9
+      image: git.lab.local/lab/tool-ci-image:2.0.0@sha256:b02370e3f27bab94ec6262a796d6287bfcdd82e88bac5e865440003de04c70c5
     env:
       ARCHIVES: /tmp/archives
     steps:
