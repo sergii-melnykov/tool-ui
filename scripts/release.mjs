@@ -112,15 +112,24 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(signal, () => {
 run("git", "switch", "--quiet", "-c", releaseBranch)
 try {
   run("npm", "version", version, "--no-git-tag-version", "--ignore-scripts")
-  run("git-cliff", "--tag", `v${version}`, "--prepend", CHANGELOG, ...range)
+  // Before the first release there is no range, and git-cliff can only write the file anew.
+  const write = lastTag ? "--prepend" : "--output"
+  run("git-cliff", "--tag", `v${version}`, write, CHANGELOG, ...range)
   run("git", "add", ...WRITTEN)
   run("git", "commit", "--quiet", "-m", `chore(release): ${version}`)
 } catch (error) {
   console.error(error.message)
-  // Only these files: the developer may have changed others meanwhile.
-  run("git", "restore", "--source=HEAD", "--staged", "--worktree", ...WRITTEN)
-  run("git", "switch", "--quiet", "main")
-  run("git", "branch", "--quiet", "-D", releaseBranch)
+  try {
+    // Only these files: the developer may have changed others meanwhile.
+    run("git", "restore", "--source=HEAD", "--staged", "--worktree", ...WRITTEN)
+    run("git", "switch", "--quiet", "main")
+    run("git", "branch", "--quiet", "-D", releaseBranch)
+  } catch {
+    fail(`The release stopped, and the undo failed. Finish it by hand:
+  git restore --source=HEAD --staged --worktree ${WRITTEN.join(" ")}
+  git switch main
+  git branch -D ${releaseBranch}`)
+  }
   fail("The release stopped, nothing was changed.")
 }
 

@@ -29,10 +29,13 @@ const gitEnv = {
   GIT_COMMITTER_EMAIL: "test@example.com"
 }
 const REMOTES = ["origin", "fork"]
-// Called as `git-cliff --tag <tag> [--prepend <file>] [<range>]`.
+// Called as `git-cliff --tag <tag> [--prepend|--output <file>] [<range>]`. The real one refuses to
+// prepend without a range.
 const GIT_CLIFF = `[[ $1 != --version ]] || exit 0
 tag=$2; shift 2; file=
-if [[ \${1:-} == --prepend ]]; then file=$2; shift 2; fi
+if [[ \${1:-} == --prepend && $# == 2 ]]; then exit 1; fi
+if [[ \${1:-} == --output ]]; then : > "$2"; fi
+if [[ \${1:-} == --prepend || \${1:-} == --output ]]; then file=$2; shift 2; fi
 text="## \${tag#v}"$'\\n\\n'"$(git log --no-merges --format='- %s' "\${1:-HEAD}" | { grep -v 'chore(release)' || true; })"
 if [[ -z $file ]]; then echo "$text"; exit; fi
 old=$(cat "$file"); printf '%s\\n\\n%s\\n' "$text" "$old" > "$file"`
@@ -254,6 +257,14 @@ test("C53: a failed commit leaves nothing behind", () => {
   refused(release(["patch"]), /nothing was changed/)
   assert.deepEqual([...new Set(versions())], ["0.1.0"])
   assert.equal(read("CHANGELOG.md"), "")
+})
+
+test("C53: an undo that fails says how to finish it", () => {
+  // Git refuses to change the index while this file is there.
+  command("git-cliff", "[[ $1 != --version ]] || exit 0; touch .git/index.lock; exit 1")
+  const { status, stderr } = release(["patch"])
+  assert.equal(status, 1)
+  assert.match(stderr, /the undo failed[^]*git switch main\n.*release\/v0\.1\.1\n$/)
 })
 
 for (const args of [
